@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aabi_hayaat_trout_fish — Anantnag, Kashmir</title>
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            glacial: {
+              950: '#041215',
+              900: '#071e22',
+              800: '#0c2f36',
+              700: '#114049',
+              600: '#175561',
+            },
+            trout: {
+              gold: '#f5c542',
+              coral: '#ff9a5a',
+              rose: '#e84393',
+              aqua: '#00d2d3',
+              cyan: '#48dbfb',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #071e22;
+      --bg-mid: #0c2f36;
+      --bg-light: #114049;
+      --glass-bg: rgba(17, 64, 73, 0.42);
+      --glass-border: rgba(72, 219, 251, 0.18);
+      --iridescent: linear-gradient(90deg, #ff9a5a 0%, #e84393 28%, #48dbfb 58%, #f5c542 84%, #ff9a5a 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: #f0f9fa;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* 3D Three.js Canvas Layer */
+    #river-canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 20%, #0f3b44 0%, #071e22 55%, #041215 100%);
+    }
+
+    /* Metallic Iridescent Rainbow Trout Text */
+    .text-iridescent {
+      background: var(--iridescent);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 8s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Frosted Glassmorphism */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(7, 30, 34, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(72, 219, 251, 0.14);
+    }
+
+    /* 3D Tilt Card with Dynamic Cursor Specular Highlight */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(72, 219, 251, 0.18),
+        rgba(232, 67, 147, 0.08) 40%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    .tilt-card:hover {
+      border-color: rgba(72, 219, 251, 0.42);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 30px rgba(0, 210, 211, 0.12);
+    }
+
+    .tilt-inner {
+      position: relative;
+      z-index: 2;
+      transform: translateZ(20px);
+    }
+
+    /* Glowing Button */
+    .btn-iridescent {
+      background: linear-gradient(120deg, #ff9a5a 0%, #e84393 48%, #00d2d3 100%);
+      background-size: 200% auto;
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(232, 67, 147, 0.28), 0 0 20px rgba(0, 210, 211, 0.18);
+      transition: all 0.3s ease;
+    }
+
+    .btn-iridescent:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 210, 211, 0.36);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Pulse Dot */
+    .live-dot {
+      box-shadow: 0 0 0 0 rgba(0, 210, 211, 0.75);
+      animation: pulse-cyan 2s infinite;
+    }
+
+    @keyframes pulse-cyan {
+      0% { box-shadow: 0 0 0 0 rgba(0, 210, 211, 0.75); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 210, 211, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 210, 211, 0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #071e22; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00d2d3, #e84393);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-trout-aqua/30 selection:text-white">
+
+  <!-- 3D Three.js Animated River Particle Wave Backdrop -->
+  <div id="river-canvas-container" aria-hidden="true"></div>
+
+  <!-- SVG Definitions for Logo & Gradients -->
+  <svg width="0" height="0" class="absolute">
+    <defs>
+      <linearGradient id="troutBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f5c542" />
+        <stop offset="32%" stop-color="#ff9a5a" />
+        <stop offset="56%" stop-color="#e84393" />
+        <stop offset="82%" stop-color="#48dbfb" />
+        <stop offset="100%" stop-color="#00d2d3" />
+      </linearGradient>
+      <linearGradient id="troutFinGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#e84393" />
+        <stop offset="55%" stop-color="#ff9a5a" />
+        <stop offset="100%" stop-color="#f5c542" />
+      </linearGradient>
+      <linearGradient id="logoRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+        <stop offset="50%" stop-color="#48dbfb" stop-opacity="0.85" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.92" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- STICKY AMBIENT GLASS NAVBAR -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <!-- Brand Logo Badge -->
+        <a href="#hero" class="flex items-center gap-3 group shrink-0">
+          <div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-trout-gold via-trout-rose to-trout-aqua shadow-lg shadow-trout-aqua/20 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-glacial-900 flex items-center justify-center">
+              <!-- Inline SVG Rainbow Trout Emblem -->
+              <svg viewBox="0 0 100 100" class="w-10 h-10" aria-label="aabi_hayaat_trout_fish Logo">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="url(#logoRingGrad)" stroke-width="3.2" />
+                <!-- Stylized river waves -->
+                <path d="M18 68 Q34 59 50 68 T82 66" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.92" />
+                <path d="M26 77 Q44 69 62 77 T86 74" fill="none" stroke="#48dbfb" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+                <!-- Leaping Rainbow Trout -->
+                <g transform="translate(50,43) rotate(-18)">
+                  <!-- Tail fin -->
+                  <path d="M-24 2 L-37 -10 Q-33 2 -38 14 Z" fill="url(#troutFinGrad)" />
+                  <!-- Dorsal fin -->
+                  <path d="M-10 -9 Q0 -21 11 -11 Z" fill="url(#troutFinGrad)" />
+                  <!-- Lower fin -->
+                  <path d="M-4 9 Q4 18 10 8 Z" fill="url(#troutFinGrad)" />
+                  <!-- Body -->
+                  <path d="M-26 2 C-15 -18, 18 -16, 30 1 C20 14, -10 15, -26 2 Z" fill="url(#troutBodyGrad)" stroke="#071e22" stroke-width="1.2" />
+                  <!-- Iridescent spots -->
+                  <circle cx="-8" cy="-4" r="1.4" fill="#071e22" opacity="0.65" />
+                  <circle cx="0" cy="-6" r="1.3" fill="#071e22" opacity="0.6" />
+                  <circle cx="8" cy="-3" r="1.5" fill="#071e22" opacity="0.6" />
+                  <circle cx="-14" cy="0" r="1.2" fill="#071e22" opacity="0.55" />
+                  <circle cx="4" cy="3" r="1.2" fill="#071e22" opacity="0.5" />
+                  <!-- Gill -->
+                  <path d="M13 -6 Q9 2 14 8" fill="none" stroke="#071e22" stroke-width="1.8" stroke-linecap="round" />
+                  <!-- Eye -->
+                  <circle cx="21" cy="-2" r="2.6" fill="#071e22" />
+                  <circle cx="21.8" cy="-2.8" r="0.9" fill="#ffffff" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="hidden sm:flex flex-col leading-tight">
+            <span class="font-serif font-bold tracking-[0.12em] text-base text-iridescent">aabi_hayaat_trout_fish</span>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-cyan-100/75">Anantnag • Kashmir</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-cyan-50/85">
+          <a href="#experience" class="hover:text-trout-cyan transition-colors">Experience</a>
+          <a href="#menu" class="hover:text-trout-cyan transition-colors">Menu</a>
+          <a href="#reviews" class="hover:text-trout-cyan transition-colors">Reviews</a>
+          <a href="#visit" class="hover:text-trout-cyan transition-colors">Visit Us</a>
+        </nav>
+
+        <!-- Status Pill + Cart + CTA -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-glacial-800/80 border border-trout-aqua/25 text-xs font-medium text-cyan-100">
+            <span class="w-2 h-2 rounded-full bg-trout-aqua live-dot"></span>
+            <span>Open 24 Hours • Anantnag</span>
+          </div>
+
+          <!-- Cart Trigger -->
+          <button id="cart-toggle-btn" class="relative p-2.5 rounded-full bg-glacial-800/90 border border-trout-cyan/25 text-cyan-100 hover:border-trout-cyan transition-colors" aria-label="Open order cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cart-count-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-trout-coral to-trout-rose text-[11px] font-bold text-white flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Reserve / Order CTA -->
+          <button onclick="openReserveModal()" class="btn-iridescent px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide">
+            Reserve / Order
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+
+        <!-- Google Rating Top Badge -->
+        <div class="reveal inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full glass-panel mb-8 text-xs sm:text-sm font-medium text-cyan-50">
+          <span class="text-trout-gold font-bold">★ 4.7</span>
+          <span class="text-cyan-100/80">(285 Google Reviews)</span>
+          <span class="hidden sm:inline text-trout-aqua/50">•</span>
+          <span class="text-cyan-100/90">KP Rd, Near Akad Parking, Anantnag</span>
+        </div>
+
+        <!-- Centered Metallic Hero Logo Emblem -->
+        <div class="reveal mb-6 tilt-card rounded-full p-2 glass-panel" data-tilt-strength="12">
+          <div class="tilt-inner w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-glacial-950/70 flex items-center justify-center border border-white/10">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_0_24px_rgba(72,219,251,0.35)]">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#logoRingGrad)" stroke-width="3.2" />
+              <path d="M22 82 Q42 70 60 82 T98 79" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.95" />
+              <path d="M32 93 Q52 83 72 93 T102 89" fill="none" stroke="#48dbfb" stroke-width="2.6" stroke-linecap="round" opacity="0.88" />
+              <g transform="translate(60,50) rotate(-20) scale(1.18)">
+                <path d="M-24 2 L-37 -10 Q-33 2 -38 14 Z" fill="url(#troutFinGrad)" />
+                <path d="M-10 -9 Q0 -21 11 -11 Z" fill="url(#troutFinGrad)" />
+                <path d="M-4 9 Q4 18 10 8 Z" fill="url(#troutFinGrad)" />
+                <path d="M-26 2 C-15 -18, 18 -16, 30 1 C20 14, -10 15, -26 2 Z" fill="url(#troutBodyGrad)" stroke="#071e22" stroke-width="1.2" />
+                <circle cx="-8" cy="-4" r="1.4" fill="#071e22" opacity="0.65" />
+                <circle cx="0" cy="-6" r="1.3" fill="#071e22" opacity="0.6" />
+                <circle cx="8" cy="-3" r="1.5" fill="#071e22" opacity="0.6" />
+                <circle cx="-14" cy="0" r="1.2" fill="#071e22" opacity="0.55" />
+                <path d="M13 -6 Q9 2 14 8" fill="none" stroke="#071e22" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="21" cy="-2" r="2.6" fill="#071e22" />
+                <circle cx="21.8" cy="-2.8" r="0.9" fill="#ffffff" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Brand Wordmark -->
+        <p class="reveal font-serif tracking-[0.2em] text-sm sm:text-base font-semibold text-iridescent mb-3">
+          aabi_hayaat_trout_fish
+        </p>
+
+        <!-- Main Headline -->
+        <h1 class="reveal font-serif font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] max-w-4xl text-white mb-6">
+          From Glacial Waters <br class="hidden sm:block" />
+          <span class="text-iridescent">to Your Plate</span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="reveal text-base sm:text-lg lg:text-xl text-cyan-100/80 max-w-2xl leading-relaxed mb-10">
+          Experience Kashmir's finest live-catch Rainbow Trout, grilled to perfection over open charcoal with our signature homemade spice blends &amp; chutneys — right on your scenic way to Pahalgam.
+        </p>
+
+        <!-- Hero CTAs -->
+        <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-16">
+          <a href="#menu" class="btn-iridescent w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2">
+            <span>Explore 3D Menu</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="https://maps.app.goo.gl/NwwK211RAk42m73m6" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-full glass-panel font-semibold text-sm sm:text-base text-white hover:border-trout-cyan transition-all flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-trout-cyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Get Directions (Google Maps)</span>
+          </a>
+        </div>
+
+        <!-- Floating 3D Glass Stat Cards -->
+        <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full max-w-5xl">
+          <div class="tilt-card glass-panel rounded-2xl p-5 text-left" data-tilt-strength="9">
+            <div class="tilt-inner">
+              <p class="text-2xl sm:text-3xl font-serif font-bold text-trout-gold">4.7 ★</p>
+              <p class="text-xs sm:text-sm text-cyan-100/80 mt-1">285+ Verified Reviews</p>
+            </div>
+          </div>
+          <div class="tilt-card glass-panel rounded-2xl p-5 text-left" data-tilt-strength="9">
+            <div class="tilt-inner">
+              <p class="text-2xl sm:text-3xl font-serif font-bold text-trout-cyan">₹400–600</p>
+              <p class="text-xs sm:text-sm text-cyan-100/80 mt-1">Avg. per Person</p>
+            </div>
+          </div>
+          <div class="tilt-card glass-panel rounded-2xl p-5 text-left" data-tilt-strength="9">
+            <div class="tilt-inner">
+              <p class="text-2xl sm:text-3xl font-serif font-bold text-trout-coral">24 Hours</p>
+              <p class="text-xs sm:text-sm text-cyan-100/80 mt-1">Open Daily • Anantnag</p>
+            </div>
+          </div>
+          <div class="tilt-card glass-panel rounded-2xl p-5 text-left" data-tilt-strength="9">
+            <div class="tilt-inner">
+              <p class="text-2xl sm:text-3xl font-serif font-bold text-trout-rose">Live Catch</p>
+              <p class="text-xs sm:text-sm text-cyan-100/80 mt-1">Fresh BBQ &amp; Chutneys</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE LIVE-CATCH EXPERIENCE (4-Step 3D Timeline) -->
+    <section id="experience" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-semibold uppercase tracking-[0.26em] text-trout-cyan">Farm to Flame</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-5xl text-white mt-3 mb-4">The Live-Catch Experience</h2>
+          <p class="text-cyan-100/75 text-sm sm:text-base">
+            Every rainbow trout at aabi_hayaat_trout_fish is raised in pure, spring-fed glacial waters and prepared right in front of you with total transparency.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="reveal tilt-card glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between" data-tilt-strength="10">
+            <div class="tilt-inner">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-serif text-4xl font-bold text-iridescent">01</span>
+                <div class="w-12 h-12 rounded-2xl bg-trout-aqua/15 border border-trout-aqua/30 flex items-center justify-center text-2xl">🐟</div>
+              </div>
+              <h3 class="font-serif font-semibold text-xl text-white mb-2">Hand-Picked Live</h3>
+              <p class="text-sm text-cyan-100/75 leading-relaxed">
+                Choose your fresh rainbow trout directly from our spring-fed farm tanks. You pick the exact fish you'll enjoy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal tilt-card glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between" data-tilt-strength="10">
+            <div class="tilt-inner">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-serif text-4xl font-bold text-iridescent">02</span>
+                <div class="w-12 h-12 rounded-2xl bg-trout-cyan/15 border border-trout-cyan/30 flex items-center justify-center text-2xl">🔪</div>
+              </div>
+              <h3 class="font-serif font-semibold text-xl text-white mb-2">Transparent Prep</h3>
+              <p class="text-sm text-cyan-100/75 leading-relaxed">
+                Watch the live cleaning, filleting, and cutting right in front of you — complete hygiene and authenticity guaranteed.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal tilt-card glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between" data-tilt-strength="10">
+            <div class="tilt-inner">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-serif text-4xl font-bold text-iridescent">03</span>
+                <div class="w-12 h-12 rounded-2xl bg-trout-gold/15 border border-trout-gold/30 flex items-center justify-center text-2xl">🌿</div>
+              </div>
+              <h3 class="font-serif font-semibold text-xl text-white mb-2">Signature Kashmiri Spice</h3>
+              <p class="text-sm text-cyan-100/75 leading-relaxed">
+                Generously marinated with our house-crafted herbs, authentic Kashmiri spices, and aromatic seasoning blend.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="reveal tilt-card glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between" data-tilt-strength="10">
+            <div class="tilt-inner">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-serif text-4xl font-bold text-iridescent">04</span>
+                <div class="w-12 h-12 rounded-2xl bg-trout-coral/15 border border-trout-coral/30 flex items-center justify-center text-2xl">🔥</div>
+              </div>
+              <h3 class="font-serif font-semibold text-xl text-white mb-2">Live Charcoal BBQ</h3>
+              <p class="text-sm text-cyan-100/75 leading-relaxed">
+                Grilled over live charcoal, slow-roasted in our tandoor, or crispy fried — served piping hot with homemade chutneys &amp; salad.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE MENU SHOWCASE -->
+    <section id="menu" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.26em] text-trout-coral">Signature Selection</span>
+            <h2 class="font-serif font-bold text-3xl sm:text-5xl text-white mt-3">Our Fresh Trout Menu</h2>
+            <p class="text-cyan-100/70 text-xs sm:text-sm mt-2">
+              Illustrative demo prices aligned with our ₹400–600 per person average. Final prices set by live catch weight.
+            </p>
+          </div>
+
+          <!-- Category Filters -->
+          <div id="menu-filters" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="menu-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-trout-coral to-trout-rose text-white shadow-lg">All</button>
+            <button data-filter="grilled" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-panel text-cyan-100 hover:border-trout-cyan">Grilled &amp; BBQ</button>
+            <button data-filter="tandoori" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-panel text-cyan-100 hover:border-trout-cyan">Tandoori</button>
+            <button data-filter="fried" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-panel text-cyan-100 hover:border-trout-cyan">Fried</button>
+            <button data-filter="fresh" class="menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-panel text-cyan-100 hover:border-trout-cyan">Fresh Farm</button>
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS for filtering & cart integration -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GUEST REVIEWS & SOCIAL PROOF -->
+    <section id="reviews" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+          <!-- Google Rating Spotlight -->
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-7 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.22em] text-trout-cyan font-semibold">Google Reviews</p>
+                <div class="flex items-baseline gap-3 mt-1">
+                  <span class="font-serif text-5xl sm:text-6xl font-bold text-white">4.7</span>
+                  <span class="text-trout-gold text-xl">★★★★★</span>
+                </div>
+                <p class="text-xs sm:text-sm text-cyan-100/75 mt-1">Based on 285 verified diner reviews</p>
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-serif font-bold text-2xl text-trout-gold">G</div>
+            </div>
+
+            <!-- Star Breakdown Bars -->
+            <div class="space-y-2.5 text-xs mb-6">
+              <div class="flex items-center gap-3">
+                <span class="w-6 text-cyan-100/80">5★</span>
+                <div class="flex-1 h-2 rounded-full bg-glacial-950/70 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-trout-gold to-trout-coral" style="width: 82%"></div>
+                </div>
+                <span class="w-8 text-right text-cyan-100/70">82%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-6 text-cyan-100/80">4★</span>
+                <div class="flex-1 h-2 rounded-full bg-glacial-950/70 overflow-hidden">
+                  <div class="h-full rounded-full bg-trout-aqua" style="width: 12%"></div>
+                </div>
+                <span class="w-8 text-right text-cyan-100/70">12%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-6 text-cyan-100/80">3★</span>
+                <div class="flex-1 h-2 rounded-full bg-glacial-950/70 overflow-hidden">
+                  <div class="h-full rounded-full bg-trout-cyan/60" style="width: 4%"></div>
+                </div>
+                <span class="w-8 text-right text-cyan-100/70">4%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-6 text-cyan-100/80">2★</span>
+                <div class="flex-1 h-2 rounded-full bg-glacial-950/70 overflow-hidden">
+                  <div class="h-full rounded-full bg-trout-rose/60" style="width: 1%"></div>
+                </div>
+                <span class="w-8 text-right text-cyan-100/70">1%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-6 text-cyan-100/80">1★</span>
+                <div class="flex-1 h-2 rounded-full bg-glacial-950/70 overflow-hidden">
+                  <div class="h-full rounded-full bg-trout-rose" style="width: 1%"></div>
+                </div>
+                <span class="w-8 text-right text-cyan-100/70">1%</span>
+              </div>
+            </div>
+
+            <!-- Highlight Tags -->
+            <p class="text-[11px] uppercase tracking-[0.18em] text-cyan-100/60 mb-3">Popular Highlights</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-glacial-950/60 border border-trout-aqua/25 text-xs text-cyan-100">grilled trout · 25</span>
+              <span class="px-3 py-1 rounded-full bg-glacial-950/60 border border-trout-aqua/25 text-xs text-cyan-100">trout fish · 18</span>
+              <span class="px-3 py-1 rounded-full bg-glacial-950/60 border border-trout-aqua/25 text-xs text-cyan-100">chutneys · 6</span>
+              <span class="px-3 py-1 rounded-full bg-glacial-950/60 border border-trout-aqua/25 text-xs text-cyan-100">fresh trout · 6</span>
+            </div>
+          </div>
+
+          <!-- Real Review Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 gap-5">
+            <!-- Review 1 -->
+            <div class="tilt-card glass-panel rounded-3xl p-6" data-tilt-strength="7">
+              <div class="tilt-inner">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h4 class="font-semibold text-white">A.H. Anik</h4>
+                    <p class="text-xs text-cyan-100/65">Local Guide · 40 reviews</p>
+                  </div>
+                  <span class="text-trout-gold text-sm tracking-widest">★★★★★</span>
+                </div>
+                <p class="text-sm sm:text-base text-cyan-50/90 leading-relaxed italic">
+                  "Live fish bbq. Amazing trout fish. Live catch and show you the cutting and the bbq all infront of you if you want. Nice place to seat as well. Food is also tasty."
+                </p>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="tilt-card glass-panel rounded-3xl p-6" data-tilt-strength="7">
+              <div class="tilt-inner">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h4 class="font-semibold text-white">Dr. Nadia Shah</h4>
+                    <p class="text-xs text-cyan-100/65">Local Guide · 76 reviews</p>
+                  </div>
+                  <span class="text-trout-gold text-sm tracking-widest">★★★★★</span>
+                </div>
+                <p class="text-sm sm:text-base text-cyan-50/90 leading-relaxed italic">
+                  "This place deserves more than 5 stars for the delicious rainbow trout fish it serves."
+                </p>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="tilt-card glass-panel rounded-3xl p-6" data-tilt-strength="7">
+              <div class="tilt-inner">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h4 class="font-semibold text-white">Neville Daruvala</h4>
+                    <p class="text-xs text-cyan-100/65">Local Guide · 67 reviews</p>
+                  </div>
+                  <span class="text-trout-gold text-sm tracking-widest">★★★★★</span>
+                </div>
+                <p class="text-sm sm:text-base text-cyan-50/90 leading-relaxed italic">
+                  "Saw reviews of this place and stopped on our way to Pahalgam. It was a great experience and the fish (we had it grilled as well as fried) tasted fantastic. The owners (husband and wife) were there and educated us on the trout farming business. It was a superb experience."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT US, SERVICE MODES & POPULAR TIMES -->
+    <section id="visit" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-semibold uppercase tracking-[0.26em] text-trout-aqua">On The Way to Pahalgam</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-5xl text-white mt-3">Visit aabi_hayaat_trout_fish</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Address & Contact Card -->
+          <div class="reveal lg:col-span-6 glass-panel rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-8">
+            <div>
+              <!-- Service Mode Pills -->
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-3.5 py-1.5 rounded-full bg-trout-aqua/15 border border-trout-aqua/35 text-xs font-semibold text-trout-aqua">✓ Dine-in</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-trout-gold/15 border border-trout-gold/35 text-xs font-semibold text-trout-gold">✓ Drive-through</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-trout-rose/15 border border-trout-rose/35 text-xs font-semibold text-trout-rose">✓ Delivery</span>
+              </div>
+
+              <div class="space-y-5 text-sm sm:text-base">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-glacial-950/70 border border-trout-cyan/25 flex items-center justify-center shrink-0 text-trout-cyan">📍</div>
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-cyan-100/60">Address</p>
+                    <p class="text-white font-medium mt-0.5">KP Rd, near Akad Parking, Anantnag, Jammu and Kashmir 192129</p>
+                    <p class="text-xs text-trout-cyan/80 mt-1">Plus Code: R782+58 Anantnag</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-glacial-950/70 border border-trout-cyan/25 flex items-center justify-center shrink-0 text-trout-aqua">🕒</div>
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-cyan-100/60">Opening Hours</p>
+                    <p class="text-white font-medium mt-0.5">Open 24 Hours (All Days)</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-glacial-950/70 border border-trout-cyan/25 flex items-center justify-center shrink-0 text-trout-gold">📞</div>
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-cyan-100/60">Phone</p>
+                    <a href="tel:+917006047057" class="text-white font-semibold hover:text-trout-cyan transition-colors mt-0.5 inline-block">070060 47057</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-3">
+              <a href="https://maps.app.goo.gl/NwwK211RAk42m73m6" target="_blank" rel="noopener noreferrer" class="btn-iridescent px-6 py-3 rounded-full text-sm font-semibold">Open in Google Maps</a>
+              <a href="tel:+917006047057" class="px-6 py-3 rounded-full glass-panel text-sm font-semibold text-white hover:border-trout-cyan transition-colors">Call Now</a>
+              <button onclick="openReserveModal()" class="px-6 py-3 rounded-full border border-trout-aqua/40 text-sm font-semibold text-trout-cyan hover:bg-trout-aqua/10 transition-colors">Book a Table</button>
+            </div>
+          </div>
+
+          <!-- Popular Times Interactive Chart Card -->
+          <div class="reveal lg:col-span-6 glass-panel rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.2em] text-trout-gold font-semibold">Live Crowd Insights</p>
+                  <h3 class="font-serif text-2xl font-bold text-white mt-1">Popular Times</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-trout-aqua/15 border border-trout-aqua/30 text-xs font-medium text-trout-aqua">Fridays • Not too busy</span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-cyan-100/75 mb-8">
+                Hover or tap any hour to preview typical dining activity at our Anantnag trout farm.
+              </p>
+
+              <!-- Bar Chart -->
+              <div id="popular-times-chart" class="flex items-end justify-between gap-2 sm:gap-3 h-48 pt-6 border-b border-white/10">
+                <!-- Populated by JS -->
+              </div>
+              <div class="flex justify-between text-[10px] sm:text-xs text-cyan-100/60 mt-3 px-1">
+                <span>6a</span>
+                <span>9a</span>
+                <span>12p</span>
+                <span>3p</span>
+                <span>6p</span>
+                <span>9p</span>
+                <span>12a</span>
+                <span>3a</span>
+              </div>
+            </div>
+
+            <p id="popular-times-readout" class="mt-6 text-xs sm:text-sm text-trout-cyan font-medium">
+              Peak flavor time: 1:00 PM – 3:00 PM &amp; 7:00 PM – 9:00 PM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t border-white/10 bg-glacial-950/70 backdrop-blur-xl py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-glacial-900 border border-trout-cyan/30 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-8 h-8">
+              <circle cx="50" cy="50" r="44" fill="none" stroke="url(#logoRingGrad)" stroke-width="3" />
+              <g transform="translate(50,47) rotate(-18) scale(0.95)">
+                <path d="M-26 2 C-15 -18, 18 -16, 30 1 C20 14, -10 15, -26 2 Z" fill="url(#troutBodyGrad)" />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif font-bold tracking-[0.12em] text-sm text-iridescent">aabi_hayaat_trout_fish</p>
+            <p class="text-[11px] text-cyan-100/60">KP Rd, near Akad Parking, Anantnag • Jammu &amp; Kashmir</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-cyan-100/60">
+          Interactive 3D Pitch Demo Website • Crafted for aabi_hayaat_trout_fish
+        </p>
+
+        <div class="flex items-center gap-4 text-xs font-medium text-cyan-100/80">
+          <a href="#menu" class="hover:text-trout-cyan transition-colors">Menu</a>
+          <a href="https://maps.app.goo.gl/NwwK211RAk42m73m6" target="_blank" rel="noopener noreferrer" class="hover:text-trout-cyan transition-colors">Directions</a>
+          <a href="tel:+917006047057" class="hover:text-trout-cyan transition-colors">070060 47057</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SLIDE-OVER ORDER / PRE-ORDER DRAWER -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md z-50 transform translate-x-full transition-transform duration-300 glass-panel border-l border-trout-cyan/25 flex flex-col">
+    <div class="p-6 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-white">Your Order</h3>
+        <p class="text-xs text-cyan-100/70">Pre-order simulation • Demo only</p>
+      </div>
+      <button id="cart-close-btn" class="p-2 rounded-full hover:bg-white/10 text-cyan-100" aria-label="Close cart">✕</button>
+    </div>
+
+    <!-- Service Type Selector -->
+    <div class="px-6 py-4 border-b border-white/10">
+      <p class="text-[11px] uppercase tracking-wider text-cyan-100/60 mb-2">Service Mode</p>
+      <div class="grid grid-cols-3 gap-2" id="order-service-modes">
+        <button data-mode="Dine-in" class="service-mode-btn active py-2 rounded-xl text-xs font-semibold bg-trout-aqua/20 border border-trout-aqua text-white">Dine-in</button>
+        <button data-mode="Drive-through" class="service-mode-btn py-2 rounded-xl text-xs font-semibold bg-glacial-950/60 border border-white/10 text-cyan-100/80">Drive-through</button>
+        <button data-mode="Delivery" class="service-mode-btn py-2 rounded-xl text-xs font-semibold bg-glacial-950/60 border border-white/10 text-cyan-100/80">Delivery</button>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <div class="text-center py-12 text-cyan-100/60 text-sm">
+        Your order is empty. Add your favorite fresh trout dishes from the menu!
+      </div>
+    </div>
+
+    <!-- Cart Footer -->
+    <div class="p-6 border-t border-white/10 bg-glacial-950/60">
+      <div class="flex items-center justify-between text-sm mb-4">
+        <span class="text-cyan-100/80">Estimated Total (Demo)</span>
+        <span id="cart-total-price" class="font-serif text-xl font-bold text-trout-gold">₹0</span>
+      </div>
+      <button onclick="simulateWhatsAppOrder()" class="w-full btn-iridescent py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2">
+        <span>Send Order via WhatsApp / Call</span>
+      </button>
+      <p id="order-feedback" class="text-center text-xs text-trout-aqua mt-3 hidden"></p>
+    </div>
+  </aside>
+
+  <!-- TABLE RESERVATION MODAL -->
+  <div id="reserve-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl w-full max-w-lg p-7 sm:p-8 relative border border-trout-cyan/30">
+      <button onclick="closeReserveModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+
+      <div id="reserve-form-view">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-trout-cyan font-semibold">Live Farm Dining</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 mb-2">Reserve Your Table</h3>
+        <p class="text-xs text-cyan-100/70 mb-6">Instant confirmation preview for aabi_hayaat_trout_fish, Anantnag (demo mode).</p>
+
+        <form id="reserve-form" class="space-y-4">
+          <div>
+            <label class="block text-xs text-cyan-100/80 mb-1.5">Service Type</label>
+            <select id="res-service" class="w-full rounded-xl bg-glacial-950/80 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-trout-cyan">
+              <option value="Dine-in">Dine-in (Live BBQ Seating)</option>
+              <option value="Drive-through">Drive-through / Fresh Takeaway</option>
+              <option value="Live Farm Tour">Live Farm Tour + Tasting</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-cyan-100/80 mb-1.5">Date</label>
+              <input id="res-date" type="date" required class="w-full rounded-xl bg-glacial-950/80 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-trout-cyan" />
+            </div>
+            <div>
+              <label class="block text-xs text-cyan-100/80 mb-1.5">Time</label>
+              <input id="res-time" type="time" value="19:30" required class="w-full rounded-xl bg-glacial-950/80 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-trout-cyan" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-cyan-100/80 mb-1.5">Guests</label>
+              <input id="res-guests" type="number" min="1" max="30" value="4" required class="w-full rounded-xl bg-glacial-950/80 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-trout-cyan" />
+            </div>
+            <div>
+              <label class="block text-xs text-cyan-100/80 mb-1.5">Phone / Name</label>
+              <input id="res-contact" type="text" placeholder="e.g. Tariq / 98..." required class="w-full rounded-xl bg-glacial-950/80 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-trout-cyan" />
+            </div>
+          </div>
+          <button type="submit" class="w-full btn-iridescent py-3.5 rounded-full font-semibold text-sm mt-2">
+            Confirm Reservation Preview
+          </button>
+        </form>
+      </div>
+
+      <div id="reserve-success-view" class="hidden text-center py-6">
+        <div class="w-16 h-16 mx-auto rounded-full bg-trout-aqua/20 border border-trout-aqua flex items-center justify-center text-3xl mb-4">✓</div>
+        <h3 class="font-serif text-2xl font-bold text-white mb-2">Booking Preview Confirmed!</h3>
+        <p id="reserve-summary-text" class="text-sm text-cyan-100/80 mb-6"></p>
+        <p class="text-[11px] text-trout-gold mb-6">Note: This is a live interactive demo. Call 070060 47057 for real reservations.</p>
+        <button onclick="closeReserveModal()" class="btn-iridescent px-8 py-3 rounded-full text-sm font-semibold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: Three.js 3D Wave, Tilt Cards, Menu, Cart, Charts & Modal -->
+  <script>
+    // ---------- 1. MENU DATA ----------
+    const menuItems = [
+      {
+        id: 'grilled-trout',
+        name: 'Grilled Trout with Salad Sides',
+        category: 'grilled',
+        badge: 'Bestseller',
+        badgeColor: 'from-trout-gold to-trout-coral',
+        price: 520,
+        emoji: '🔥',
+        desc: 'Signature charcoal-grilled live rainbow trout marinated in our house spice rub, served with crisp garden salad & signature chutneys.'
+      },
+      {
+        id: 'tandoori-trout',
+        name: 'Tandoori Trout Fish',
+        category: 'tandoori',
+        badge: "Chef's Special",
+        badgeColor: 'from-trout-rose to-trout-coral',
+        price: 560,
+        emoji: '🌶️',
+        desc: 'Slow-roasted in a smoky clay tandoor with rich Kashmiri masala, yogurt glaze, and aromatic mountain herbs.'
+      },
+      {
+        id: 'fried-trout',
+        name: 'Fried Trout Fish and Chips',
+        category: 'fried',
+        badge: 'Crispy Classic',
+        badgeColor: 'from-trout-cyan to-trout-aqua',
+        price: 480,
+        emoji: '🍟',
+        desc: 'Golden, crispy-battered fresh trout fillets served alongside seasoned fries, tartar dip & homemade chutney.'
+      },
+      {
+        id: 'live-bbq',
+        name: 'Live Fish BBQ (Whole Catch)',
+        category: 'grilled',
+        badge: 'Live Experience',
+        badgeColor: 'from-trout-aqua to-trout-rose',
+        price: 600,
+        emoji: '🐟',
+        desc: 'Selected live from our spring-fed farm tank, cut & barbecued right before your eyes, served piping hot with chutneys.'
+      },
+      {
+        id: 'fresh-takeaway',
+        name: 'Fresh Farm Rainbow Trout (Raw)',
+        category: 'fresh',
+        badge: 'Takeaway / Drive-Thru',
+        badgeColor: 'from-trout-gold to-trout-aqua',
+        price: 450,
+        emoji: '🧊',
+        desc: 'Freshly caught & cleaned Anantnag rainbow trout packed for drive-through or takeaway to cook at home.'
+      }
+    ];
+
+    let currentFilter = 'all';
+    let cart = [];
+    let selectedServiceMode = 'Dine-in';
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filtered = currentFilter === 'all'
+        ? menuItems
+        : menuItems.filter(item => item.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="tilt-card glass-panel rounded-3xl p-6 flex flex-col justify-between group" data-tilt-strength="9">
+          <div class="tilt-inner">
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-glacial-950/70 border border-white/10 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                ${item.emoji}
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold text-white bg-gradient-to-r ${item.badgeColor} shadow-md">
+                ${item.badge}
+              </span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2">${item.name}</h3>
+            <p class="text-sm text-cyan-100/75 leading-relaxed mb-6">${item.desc}</p>
+          </div>
+          <div class="tilt-inner flex items-center justify-between pt-4 border-t border-white/10">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-cyan-100/55 block">Demo Price</span>
+              <span class="font-serif text-2xl font-bold text-trout-gold">₹${item.price}</span>
+            </div>
+            <button onclick="addToCart('${item.id}')" class="px-4 py-2.5 rounded-full bg-trout-aqua/20 border border-trout-aqua/45 text-xs sm:text-sm font-semibold text-white hover:bg-trout-aqua hover:text-glacial-950 transition-all">
+              + Add to Order
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      attachTiltListeners();
+    }
+
+    // Filter Buttons
+    document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.menu-filter-btn').forEach(b => {
+          b.className = 'menu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-panel text-cyan-100 hover:border-trout-cyan';
+        });
+        btn.className = 'menu-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-trout-coral to-trout-rose text-white shadow-lg';
+        currentFilter = btn.dataset.filter;
+        renderMenu();
+      });
+    });
+
+    // ---------- 2. CART DRAWER LOGIC ----------
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-drawer-backdrop');
+    const cartBadge = document.getElementById('cart-count-badge');
+
+    function openCart() {
+      cartBackdrop.classList.remove('hidden');
+      cartDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.add('hidden');
+      cartDrawer.classList.add('translate-x-full');
+    }
+
+    document.getElementById('cart-toggle-btn').addEventListener('click', openCart);
+    document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    document.querySelectorAll('.service-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.service-mode-btn').forEach(b => {
+          b.className = 'service-mode-btn py-2 rounded-xl text-xs font-semibold bg-glacial-950/60 border border-white/10 text-cyan-100/80';
+        });
+        btn.className = 'service-mode-btn active py-2 rounded-xl text-xs font-semibold bg-trout-aqua/20 border border-trout-aqua text-white';
+        selectedServiceMode = btn.dataset.mode;
+      });
+    });
+
+    function addToCart(id) {
+      const item = menuItems.find(m => m.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      renderCart();
+      openCart();
+    }
+
+    function updateQty(id, delta) {
+      const existing = cart.find(c => c.id === id);
+      if (!existing) return;
+      existing.qty += delta;
+      if (existing.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total-price');
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      if (totalQty > 0) {
+        cartBadge.textContent = totalQty;
+        cartBadge.classList.remove('hidden');
+      } else {
+        cartBadge.classList.add('hidden');
+      }
+
+      totalEl.textContent = `₹${totalPrice}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-cyan-100/60 text-sm">Your order is empty. Add your favorite fresh trout dishes from the menu!</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="glass-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-2xl">${item.emoji}</span>
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-white truncate">${item.name}</p>
+              <p class="text-xs text-trout-gold">₹${item.price} each</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-glacial-950/70 border border-white/15 text-white hover:border-trout-cyan">−</button>
+            <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+            <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-glacial-950/70 border border-white/15 text-white hover:border-trout-cyan">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function simulateWhatsAppOrder() {
+      const feedback = document.getElementById('order-feedback');
+      if (cart.length === 0) {
+        feedback.textContent = 'Please add at least one dish first!';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      feedback.textContent = `Demo ${selectedServiceMode} order (₹${total}) ready! Real orders: call 070060 47057.`;
+      feedback.classList.remove('hidden');
+    }
+
+    // ---------- 3. 3D TILT CARDS ----------
+    function attachTiltListeners() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = 'true';
+        const strength = parseFloat(card.dataset.tiltStrength) || 10;
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -strength;
+          const rotateY = ((x - centerX) / centerX) * strength;
+
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    }
+
+    // ---------- 4. POPULAR TIMES INTERACTIVE CHART ----------
+    function renderPopularTimes() {
+      const chart = document.getElementById('popular-times-chart');
+      const readout = document.getElementById('popular-times-readout');
+      if (!chart) return;
+
+      const data = [
+        { label: '6 AM', pct: 20, note: 'Quiet • Fresh morning catch' },
+        { label: '9 AM', pct: 35, note: 'Light • Great for farm tours' },
+        { label: '12 PM', pct: 72, note: 'Busy • Lunch rush beginning' },
+        { label: '3 PM', pct: 88, note: 'Peak • Classic Pahalgam stop' },
+        { label: '6 PM', pct: 65, note: 'Moderate • Evening charcoal BBQ' },
+        { label: '9 PM', pct: 95, note: 'Peak • Lively dinner vibe' },
+        { label: '12 AM', pct: 40, note: 'Light • Late-night dining open' },
+        { label: '3 AM', pct: 18, note: 'Quiet • Open 24 hours' }
+      ];
+
+      chart.innerHTML = data.map((d, idx) => `
+        <button type="button" class="flex-1 h-full flex flex-col justify-end group focus:outline-none" data-note="${d.label}: ${d.note}">
+          <div class="w-full rounded-t-xl transition-all duration-300 ${idx === 3 || idx === 5 ? 'bg-gradient-to-t from-trout-rose via-trout-coral to-trout-gold' : 'bg-gradient-to-t from-trout-aqua/60 to-trout-cyan/90'} group-hover:brightness-125" style="height: ${d.pct}%"></div>
+        </button>
+      `).join('');
+
+      chart.querySelectorAll('button').forEach(bar => {
+        bar.addEventListener('mouseenter', () => {
+          readout.textContent = bar.dataset.note;
+        });
+        bar.addEventListener('click', () => {
+          readout.textContent = bar.dataset.note;
+        });
+      });
+    }
+
+    // ---------- 5. SCROLL REVEAL ----------
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach(el => observer.observe(el));
+    }
+
+    // ---------- 6. RESERVATION MODAL ----------
+    const reserveModal = document.getElementById('reserve-modal');
+    const reserveFormView = document.getElementById('reserve-form-view');
+    const reserveSuccessView = document.getElementById('reserve-success-view');
+
+    function openReserveModal() {
+      reserveFormView.classList.remove('hidden');
+      reserveSuccessView.classList.add('hidden');
+      reserveModal.classList.remove('hidden');
+      reserveModal.classList.add('flex');
+    }
+
+    function closeReserveModal() {
+      reserveModal.classList.add('hidden');
+      reserveModal.classList.remove('flex');
+    }
+
+    document.getElementById('reserve-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const service = document.getElementById('res-service').value;
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+      const guests = document.getElementById('res-guests').value;
+      const contact = document.getElementById('res-contact').value;
+
+      document.getElementById('reserve-summary-text').textContent =
+        `${service} for ${guests} guest(s) on ${date} at ${time} under "${contact}".`;
+      reserveFormView.classList.add('hidden');
+      reserveSuccessView.classList.remove('hidden');
+    });
+
+    // ---------- INIT ----------
+    window.addEventListener('load', () => {
+      renderMenu();
+      renderPopularTimes();
+      attachTiltListeners();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
